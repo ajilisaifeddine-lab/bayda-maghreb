@@ -1,2 +1,3 @@
 * @ajilisaifeddine-lab
-data/dialects/*.json @ajilisaifeddine-lab
+packages/** @ajilisaifeddine-lab
+apps/** @ajilisaifeddine-lab

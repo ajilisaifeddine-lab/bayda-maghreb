@@ -1,0 +1,27 @@
+name: "الإبلاغ عن خطأ تقني / Bug Report"
+description: "أبلغ عن مشكلة في المحرر، المترجم، الدروس، أو وضع الصغار."
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: edition
+    attributes:
+      label: "النسخة / Edition"
+      options:
+        - "Desktop & Tablet (apps/web-lab-next)"
+        - "Mobile Classic (apps/web-lab/mobile)"
+        - "Core AST / CLI"
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: "اللهجة ولغة الهدف / Dialect & Target"
+      placeholder: "مثال: tn-latn -> py"
+  - type: textarea
+    id: details
+    attributes:
+      label: "وصف المشكلة والكود / Description & Code Snippet"
+      placeholder: "صف ما حدث واكتب مثال الكود إن أمكن"
+    validations:
+      required: true
