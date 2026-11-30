@@ -1,0 +1,60 @@
+name: Deploy Bayda Lab Pages
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install root dependencies
+        run: npm ci
+      - name: Build core engine & mobile lab
+        run: npm run build && npm run lab:build
+      - name: Install web-lab-next dependencies
+        working-directory: apps/web-lab-next
+        run: npm ci
+      - name: Build Desktop & Tablet PWA
+        working-directory: apps/web-lab-next
+        run: npm run build
+      - name: Assemble multi-device site
+        run: |
+          rm -rf _site
+          mkdir -p _site/mobile _site/apps/web-lab
+          cp -R apps/web-lab-next/dist/. _site/
+          cp -R apps/web-lab/. _site/mobile/
+          cp -R apps/web-lab/. _site/apps/web-lab/
+          rm -f _site/mobile/.gitignore _site/apps/web-lab/.gitignore
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
