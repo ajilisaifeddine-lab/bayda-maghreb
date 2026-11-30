@@ -1,0 +1,15 @@
+name: "ملاحظات المناهج والمدارس / Education & Curriculum"
+description: "اقتراحات المعلمين واللغويين والمبادرات التعليمية غير الربحية."
+title: "[Education]: "
+labels: ["education"]
+body:
+  - type: markdown
+    attributes:
+      value: "تنبيه: هذه التذكرة عامة على GitHub؛ لا تدرج فيها أرقام هواتف أو بيانات شخصية خاصة."
+  - type: textarea
+    id: proposal
+    attributes:
+      label: "الجهة / الاقتراح التربوي أو اللغوي"
+      placeholder: "صف اقتراحك لتحسين الدروس أو مراجعة اللهجة"
+    validations:
+      required: true

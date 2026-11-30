@@ -1,0 +1,64 @@
+name: "اقتراح كلمة أو تصحيح لهجة / Suggest Dialect Word"
+description: "اقترح كلمة جديدة أو تصحيحاً لغوياً لأحد حزم اللهجات الـ 13 بدون الحاجة إلى Git."
+title: "[Dialect]: "
+labels: ["dialect", "enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: "يرجى الالتزام بضوابط الكلمات: طول الكلمة بين 2 و32 حرفاً، بدون روابط أو وسوم HTML أو رموز عمليات (`- + * / . = ;`)."
+  - type: dropdown
+    id: dialect
+    attributes:
+      label: "اللهجة / Dialect Package"
+      options:
+        - "ma-latn (المغربية - لاتيني)"
+        - "ma-arab (المغربية - عربي)"
+        - "dz-latn (الجزائرية - لاتيني)"
+        - "dz-arab (الجزائرية - عربي)"
+        - "tn-latn (التونسية - لاتيني)"
+        - "tn-arab (التونسية - عربي)"
+        - "ly-latn (الليبية - لاتيني)"
+        - "ly-arab (الليبية - عربي)"
+        - "mr-latn (الموريتانية الحسانية - لاتيني)"
+        - "mr-arab (الموريتانية الحسانية - عربي)"
+        - "kab-latn (القبائلية - لاتيني)"
+        - "kab-tifinagh (القبائلية - تيفيناغ)"
+        - "shi-latn (تشلحيت - لاتيني)"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: "نوع الاقتراح / Type"
+      options:
+        - "إضافة كلمة أو مرادف جديد"
+        - "تصحيح إملائي أو لغوي لكلمة حالية"
+        - "اقتراح مثال أو جملة تعليمية"
+    validations:
+      required: true
+  - type: input
+    id: word
+    attributes:
+      label: "الكلمة المقترحة / Suggested Word (2-32 chars)"
+      placeholder: "مثال: اطبع / ktab / aru"
+    validations:
+      required: true
+  - type: input
+    id: concept
+    attributes:
+      label: "المفهوم البرمجي أو المعنى / Concept or Meaning"
+      placeholder: "مثال: print / if / else / while / function / متغير"
+  - type: textarea
+    id: example
+    attributes:
+      label: "مثال استخدام أو توضيح / Usage Example"
+      placeholder: "اكتب سطراً توضيحياً قصيراً"
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: "التأكيد والترخيص / Confirmation"
+      options:
+        - label: "الكلمة تعليمية ولائقة وخالية من الروابط أو البيانات الشخصية."
+          required: true
+        - label: "أوافق على نشر الاقتراح ضمن المشروع برخصة GNU AGPL-3.0-or-later."
+          required: true
