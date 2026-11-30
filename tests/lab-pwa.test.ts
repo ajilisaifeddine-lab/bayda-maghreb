@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 
 const LAB = path.resolve("apps/web-lab");
 
@@ -26,6 +27,9 @@ describe("جاهزية الـ PWA والعمل دون إنترنت", () => {
     expect(m).toBeTruthy();
     const assets: string[] = JSON.parse(m![1]);
     expect(assets.length).toBeGreaterThan(20);
+    if (!fs.existsSync(path.join(LAB, "engine.bundle.js"))) {
+      execFileSync("npm", ["run", "lab:build"], { stdio: "inherit" });
+    }
     for (const a of assets) {
       const rel = a === "./" ? "index.html" : a.slice(2);
       expect(fs.existsSync(path.join(LAB, rel)), rel).toBe(true);
