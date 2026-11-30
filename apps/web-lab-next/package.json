@@ -1,0 +1,22 @@
+{
+  "name": "web-lab-next",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite --configLoader native",
+    "build": "RAYON_NUM_THREADS=1 vite build --configLoader native",
+    "preview": "vite preview --configLoader native"
+  },
+  "keywords": [],
+  "type": "module",
+  "devDependencies": {
+    "@lucide/svelte": "^1.83.0",
+    "@sveltejs/vite-plugin-svelte": "^7.3.2",
+    "@tsconfig/svelte": "^5.0.9",
+    "svelte": "^5.59.2",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.0",
+    "vite-plugin-pwa": "^2.0.0"
+  }
+}

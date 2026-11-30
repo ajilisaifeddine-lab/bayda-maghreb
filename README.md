@@ -1,60 +1,61 @@
 # Bayda Maghreb 🌙
 
-**A programming language for North African dialects.**
-**لغة برمجة بلهجات شمال إفريقيا.**
+**A programming language & browser lab for North African & Amazigh dialects.**
+**لغة برمجة ومختبر تعليمي متكامل باللهجات المغاربية والأمازيغية.**
 
-Write code in your own dialect. Transpile to JavaScript & Python.
-اكتب كود بلهجتك. تحول إلى JavaScript و Python.
-
----
-
-## Features / 
-
-*   **7 Supported Dialects / 7 لهجات مدعومة:** 
-    Tunisian, Algerian, Libyan, Mauritanian, Kabyle (Latin/Tifinagh), and         Shilha.
-    تونسي، جزائري، ليبي، موريتاني، قبائلي (لاتيني/تيفيناغ)، وتشلحيت.
-*   **Multi-Target Transpiler / مترجم متعدد الأهداف:** 
-    Transpiles to JavaScript and Python.
-    يحول إلى JavaScript و Python.
-*   **Smart Lexer / محلل لغوي ذكي:** 
-    Handles Franco-Arabic digits (e.g., 5ayb, 3lik) as letters, not numbers.
-    يتعامل مع أرقام الفرانكو (مثل 5ayb، 3lik) كحروف، وليس كأرقام.
-*   **Fully Tested / مختبر بالكامل:** 
-    87 unit tests ensuring core stability.
-    أكثر من 87 اختباراً لضمان استقرار النواة.
+Write code in your own dialect. Transpile cleanly via AST to **JavaScript, Python, C, C++, Java, PHP, and Pseudocode**.
 
 ---
 
-## Supported Dialects / اللهجات المدعومة
+## Features / المميزات
 
-| Dialect     | Code          | Script   |
-| :---        | :---          | :---     |
-| Tunisian    | tn-latn       | Franco   |
-| Algerian    | dz-latn       | Franco   |
-| Libyan      | ly-latn       | Franco   |
-| Mauritanian | mr-latn       | Franco   |
-| Kabyle      | kab-latn      | Latin    |
-| Kabyle      | kab-tifinagh  | Tifinagh |
-| Shilha      | shi-latn      | Latin    |
+* **13 Dialect Packages across 7 Families / 13 حزمة لهجة في 7 عائلات:** Moroccan, Algerian, Tunisian, Libyan, Mauritanian (Hassaniya), Kabyle, and Shilha across **3 scripts** (Latin/Franco, Arabic, Tifinagh).
+* **7 Target Languages / 7 لغات هدف:** Transpiles via a pure AST pipeline to JavaScript, Python, C, C++, Java, PHP, and Algorithmic Pseudocode (`algo`).
+* **Smart Lexer / محلل لغوي ذكي:** Handles Franco-Arabic digits (e.g., `5ayb`, `3lik`, `s7i7`) and RTL Arabic / Tifinagh scripts natively.
+* **Web Editions (Offline-First PWA):**
+  * **Desktop & Tablet Edition (`apps/web-lab-next`):** Svelte 5 + Vite 8 + sandboxed Web Worker + Kid Robot Studio + SRS Notebook.
+  * **Mobile Classic Edition (`apps/web-lab`):** Lightweight mobile-optimized PWA served at `/mobile/`.
+* **Verified & Tested / مختبر بالكامل:** **362 unit tests across 28 test suites** (`vitest`), plus SHA-256 package integrity checks.
+
+---
+
+## Supported Dialects / الحزم المدعومة (13 حزمة)
+
+| Family | Latin / Franco | Arabic | Tifinagh |
+| :--- | :--- | :--- | :--- |
+| Moroccan (الدارجة المغربية) | `ma-latn` | `ma-arab` | — |
+| Algerian (الدارجة الجزائرية) | `dz-latn` | `dz-arab` | — |
+| Tunisian (الدارجة التونسية) | `tn-latn` | `tn-arab` | — |
+| Libyan (اللهجة الليبية) | `ly-latn` | `ly-arab` | — |
+| Mauritanian (الحسانية) | `mr-latn` | `mr-arab` | — |
+| Kabyle (القبائلية) | `kab-latn` | — | `kab-tifinagh` |
+| Shilha (تشلحيت) | `shi-latn` | — | — |
 
 ---
 
 ## Install & Usage / التثبيت والاستخدام
 
 Install globally:
-    npm i -g bayda-maghreb
 
-Create a file hello.tn-latn.bayda:
-    ktab("salam")
-    idha (haqq) {
-        ktab("Hello World")
-    }
+```bash
+npm i -g bayda-maghreb
+```
 
-Run it (Default: JavaScript):
-    bayda hello.tn-latn.bayda
+Create a file `hello.tn-latn.bayda`:
 
-Transpile to Python:
-    bayda hello.tn-latn.bayda --py
+```text
+ktab("salam")
+idha (haqq) {
+    ktab("Hello World")
+}
+```
+
+Run or transpile:
+
+```bash
+bayda hello.tn-latn.bayda
+bayda hello.tn-latn.bayda --py
+```
 
 ---
 
@@ -63,16 +64,15 @@ Transpile to Python:
 ```js
 import { translate, translateDialect, listDialects, getDialectInfo } from "bayda-maghreb";
 
-// 1) ترجمة خالصة (تعمل في Node والمتصفح) — تمرّر خريطة كلمات اللهجة بنفسك
+// 1) Pure translation (Node & Browser)
 translate('goul("salam")', { keywords: { goul: "print" }, target: "js" }).code;
-// => 'console.log("salam");'
 
-// 2) ترجمة عبر تحميل اللهجة من القرص (Node)
+// 2) Load dialect from disk (Node)
 translateDialect('idha (s7i7) { goul("a") }', { dialect: "tn-latn", target: "py" }).code;
 
-// 3) سرد اللهجات (مصدر الحقيقة الواحد)
-listDialects();          // [{ id, name, script, keywordCount, ... }, ...]
-getDialectInfo("tn-latn"); // { id, manifest, keywords, vocabulary }
+// 3) List dialect packages
+listDialects();
+getDialectInfo("tn-latn");
 ```
 
 كل المسار يمرّ عبر `translate()`: `packages/*.json → loader → lexer → normalizer → program.ts → writers`.
@@ -80,30 +80,21 @@ getDialectInfo("tn-latn"); // { id, manifest, keywords, vocabulary }
 
 ---
 
-## Legal & License / قانوني والترخيص
+## Legal & License / الوضع القانوني والترخيص
 
-This project is 100% legal and ethical.
-هذا المشروع قانوني وأخلاقي 100%.
+* **No copied proprietary content:** Built on independent linguistic observation (`docs/SOURCES.md`).
+* **Zero-Telemetry Privacy:** No user data, student code, or personal metrics are collected or stored on external servers.
+* **License:** **GNU AGPL-3.0-or-later** (see [`LICENSE`](./LICENSE)).
+* **Runtime Output Exemption:** Per [`apps/web-lab/NOTICE`](./apps/web-lab/NOTICE), code generated by the Bayda compiler belongs solely to its authors and is exempt from AGPL copyleft requirements.
 
-*   **No copied content:** Built on linguistic observation.
-*   **No personal data:** We do not scrape or store user data.
-*   **License:** **AGPL-3.0**.
-
-**Commercial Use:** If you wish to use this project in a closed-source commercial product, you must contact the author for a separate commercial license. This protects the project from exploitation.
-
-**الاستخدام التجاري:** إذا كنت ترغب في استخدام هذا المشروع في منتج تجاري مغلق المصدر، يجب عليك التواصل مع المؤلف للحصول على ترخيص تجاري منفصل. هذا يحمي المشروع من الاستغلال.
+**Commercial Use / الاستخدام التجاري:** Closed-source commercial integration requires a separate commercial license from the author.
 
 ---
 
 ## Contributing / المساهمة
 
-We welcome linguistic observations and code improvements.
-نرحب بالملاحظات اللغوية والتحسينات البرمجية.
-
-1.  **Issues:**           Report bugs or suggest new dialects.
-2.  **Pull Requests:**    Submit improvements. Note: All contributions                                  require requiresConsent: true.
-
-Please read docs/SOURCES.md before contributing.
+1. **Issues:** Report bugs or propose dialect improvements.
+2. **Pull Requests:** All dialect contributions require `requiresConsent: true`. Please read [`docs/SOURCES.md`](./docs/SOURCES.md) and [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 
 ---
-*Copyright (c) 2026 ajilisaifeddine-lab. Built for the next generation of North African developers.*
+*Copyright (c) 2026 Ajili Saifeddine (`ajilisaifeddine-lab`). Built for the next generation of North African developers.*
