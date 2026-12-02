@@ -14,34 +14,8 @@
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-    <script>
-      (function () {
-        try {
-          var h = location.hostname;
-          if (h === 'localhost' || h === '127.0.0.1') return;
-          var q = new URLSearchParams(location.search);
-          if (q.get('view') === 'desktop' || q.get('desktop') === '1') {
-            try { localStorage.setItem('baydaPlatformPref', 'desktop'); } catch (e) {}
-            return;
-          }
-          if (q.get('view') === 'mobile' || q.get('mobile') === '1') {
-            location.replace('/bayda-maghreb/mobile/' + location.hash);
-            return;
-          }
-          try {
-            if (localStorage.getItem('baydaPlatformPref') === 'desktop') return;
-          } catch (e) {}
-          var ua = navigator.userAgent || '';
-          var isMobileUa = /Android.*Mobile|iPhone|iPod|Windows Phone|BlackBerry|Opera Mini/i.test(ua);
-          var minSide = Math.min(window.innerWidth || screen.width || 0, window.innerHeight || screen.height || 0);
-          var isPhone = window.innerWidth > 0 && window.innerWidth < 768 && (isMobileUa || (navigator.maxTouchPoints > 0 && minSide < 600));
-          if (isPhone) {
-            location.replace('/bayda-maghreb/mobile/' + location.hash);
-          }
-        } catch (e) {}
-      })();
-    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Tifinagh&display=swap" rel="stylesheet" />
+    
   </head>
   <body>
     <div id="app"></div>

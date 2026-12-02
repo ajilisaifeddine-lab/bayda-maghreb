@@ -5,6 +5,7 @@ import { BaydaKidEngine } from "./kid-engine.js";
 import { downloadDialect, downloadDialectLessons } from "./downloader.js";
 import { PackStore, LessonStore, createIndexedDbBackend, createLessonsIndexedDbBackend } from "./store.js";
 import { Notebook, createNotebookApi, browserStorage, type NotebookApi } from "./notebook-store.js";
+import { SUGGEST_LIMITS, DIALECT_OPTION_LABELS, KIND_OPTION_LABELS, validateWordSuggestion, buildDialectWordIssueUrl } from "./suggest-word.js";
 
 declare global {
   interface Window {
@@ -15,6 +16,7 @@ declare global {
     applyDialect?: (id: string) => void;
     currentDialect?: string;
     BaydaNotebook?: NotebookApi;
+    BaydaSuggestWord?: unknown;
   }
 }
 
@@ -130,6 +132,22 @@ try {
 
 try {
   Object.defineProperty(window, "BaydaKidEngine", { value: BaydaKidEngine, writable: false, configurable: false });
+} catch {
+  /* معرَّف مسبقاً */
+}
+
+try {
+  Object.defineProperty(window, "BaydaSuggestWord", {
+    value: Object.freeze({
+      LIMITS: SUGGEST_LIMITS,
+      DIALECT_OPTION_LABELS,
+      KIND_OPTION_LABELS,
+      validateWordSuggestion,
+      buildDialectWordIssueUrl,
+    }),
+    writable: false,
+    configurable: false,
+  });
 } catch {
   /* معرَّف مسبقاً */
 }
