@@ -54,13 +54,13 @@
     {/if}
     <div class="top-controls">
       {#if classroom.role === 'projector'}
-        <button type="button" class="ctrl-btn install-btn" onclick={() => { setAppRole('teacher'); }}>
+        <button type="button" data-testid="exit-projector-btn" class="ctrl-btn install-btn" onclick={() => { setAppRole('teacher'); }}>
           <X size={15} aria-hidden="true" /><span>{tc(locale, 'exitProjector')}</span>
         </button>
       {:else}
         <div class="role-group" role="group" aria-label={tc(locale, 'statusMode')}>
           {#each (['student', 'teacher', 'projector'] as AppRole[]) as r (r)}
-            <button type="button" class="role-btn" class:active={classroom.role === r} onclick={() => { setAppRole(r); }} use:tip={roleLabel(r)} aria-pressed={classroom.role === r}>
+            <button type="button" data-testid={`role-${r}`} class="role-btn" class:active={classroom.role === r} onclick={() => { setAppRole(r); }} use:tip={roleLabel(r)} aria-pressed={classroom.role === r}>
               {#if r === 'teacher'}<GraduationCap size={14} aria-hidden="true" />{:else if r === 'projector'}<Monitor size={14} aria-hidden="true" />{:else}<User size={14} aria-hidden="true" />{/if}
               <span class="role-txt">{roleLabel(r)}</span>
             </button>
@@ -77,7 +77,7 @@
         {#each UI_LANGUAGES as lang (lang.id)}<option value={lang.id}>{lang.badge} · {lang.nativeName}</option>{/each}
       </select>
       <div class="settings-wrap">
-        <button type="button" class="ctrl-btn icon-only" class:active-ring={settingsOpen} onclick={() => (settingsOpen = settingsOpen === false)} aria-expanded={settingsOpen} aria-label={t(locale, 'settingsBtn')} use:tip={t(locale, 'settingsBtn')}><Settings size={16} aria-hidden="true" /></button>
+        <button type="button" data-testid="settings-btn" class="ctrl-btn icon-only" class:active-ring={settingsOpen} onclick={() => (settingsOpen = settingsOpen === false)} aria-expanded={settingsOpen} aria-label={t(locale, 'settingsBtn')} use:tip={t(locale, 'settingsBtn')}><Settings size={16} aria-hidden="true" /></button>
         {#if settingsOpen}
           <div class="settings-popover" role="dialog" aria-label={t(locale, 'settingsBtn')}>
             <div class="pop-head">

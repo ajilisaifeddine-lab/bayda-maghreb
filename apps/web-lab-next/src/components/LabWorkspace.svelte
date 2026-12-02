@@ -235,10 +235,10 @@
     <div class="ws-toolbar">
       <div class="toolbar-group">
         {#if mode === 'pro' || classroom.role === 'teacher'}
-          <label class="select-field"><span>{t(locale, 'targetLabel')}</span><select bind:value={targetLang} onchange={() => executeCurrentCode(code, targetLang, [])}>{#each TARGET_LANGUAGES as tl (tl.id)}<option value={tl.id}>{tl.label}</option>{/each}</select></label>
+          <label class="select-field"><span>{t(locale, 'targetLabel')}</span><select data-testid="target-lang-select" bind:value={targetLang} onchange={() => executeCurrentCode(code, targetLang, [])}>{#each TARGET_LANGUAGES as tl (tl.id)}<option value={tl.id}>{tl.label}</option>{/each}</select></label>
           <label class="select-field"><span>{t(locale, 'compareLabel')}</span><select bind:value={compareLang} onchange={() => executeCurrentCode(code, targetLang, [])}><option value="">{t(locale, 'compareOff')}</option>{#each TARGET_LANGUAGES as tl (tl.id)}<option value={tl.id}>{tl.label}</option>{/each}</select></label>
         {/if}
-        <label class="select-field"><span>{t(locale, 'modeLabel')}</span><select value={mode} onchange={onModeSelect}>{#each LEARNING_MODES as m (m.id)}<option value={m.id}>{locale === 'fr' ? m.labelFr : locale === 'en' ? m.labelEn : m.labelAr}</option>{/each}</select></label>
+        <label class="select-field"><span>{t(locale, 'modeLabel')}</span><select data-testid="mode-select" value={mode} onchange={onModeSelect}>{#each LEARNING_MODES as m (m.id)}<option value={m.id}>{locale === 'fr' ? m.labelFr : locale === 'en' ? m.labelEn : m.labelAr}</option>{/each}</select></label>
         {#if activeView === 'lab' && mode === 'beginner' && classroom.role === 'student'}
           <button type="button" class="tool-btn" onclick={() => (showBeginnerTranslated = showBeginnerTranslated === false)}>{showBeginnerTranslated ? tc(locale, 'hideTranslated') : tc(locale, 'showTranslated')}</button>
         {/if}
@@ -248,7 +248,7 @@
           {#if (mode === 'kid') === false}<button type="button" class="tool-btn" onclick={() => (showDict = showDict === false)}><BookMarked size={15} /><span>{showDict ? t(locale, 'hideDict') : t(locale, 'showDict')}</span></button><button type="button" class="tool-btn" onclick={saveCurrentCodeToNotebook} use:tip={t(locale, 'saveNotebook')}><BookmarkPlus size={15} /></button>{/if}
           <button type="button" class="tool-btn" onclick={shareCodeLink} use:tip={t(locale, 'share')}><Share2 size={15} /></button>
           <button type="button" class="tool-btn" onclick={() => (zenMode = zenMode === false)}>{zenMode ? t(locale, 'zenExit') : t(locale, 'zenEnter')}</button>
-          <button type="button" class="run-btn" onclick={() => { collectedInputs = []; executeCurrentCode(code, targetLang, []); }} disabled={running} use:tip={{ text: t(locale, 'run'), shortcut: 'Ctrl+Enter' }}><Play size={16} /><span>{running ? t(locale, 'running') : t(locale, 'run')}</span></button>
+          <button type="button" data-testid="run-code-btn" class="run-btn" onclick={() => { collectedInputs = []; executeCurrentCode(code, targetLang, []); }} disabled={running} use:tip={{ text: t(locale, 'run'), shortcut: 'Ctrl+Enter' }}><Play size={16} /><span>{running ? t(locale, 'running') : t(locale, 'run')}</span></button>
         </div>
       {/if}
     </div>
@@ -384,7 +384,7 @@
   @media (max-width: 1120px) { .split-handle { display: none; } .kid-lab-grid, .lab-grid, .lab-grid.with-side, .lab-grid:not(.with-side):not(.teacher-split):not(.projector-split) { grid-template-columns: 1fr 1fr; } .side-wrap { grid-column: 1 / -1; } }
   @media (max-width: 767px) {
     .mobile-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .mobile-tabs button { border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text-muted); font: inherit; font-size: 0.8rem; font-weight: 700; }
+    .mobile-tabs button { min-height: 44px; cursor: pointer; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text-muted); font: inherit; font-size: 0.8rem; font-weight: 700; }
     .mobile-tabs button.active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
     .split-handle { display: none; } .lab-grid, .lab-grid.with-side, .lab-grid.teacher-split, .lab-grid.projector-split, .lab-grid:not(.with-side):not(.teacher-split):not(.projector-split), .kid-lab-grid, .dual-wrap.dual-active { grid-template-columns: 1fr; }
     .mob-hide { display: none; }

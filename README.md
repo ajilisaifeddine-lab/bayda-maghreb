@@ -13,9 +13,9 @@ Write code in your own dialect. Transpile cleanly via AST to **JavaScript, Pytho
 * **7 Target Languages / 7 لغات هدف:** Transpiles via a pure AST pipeline to JavaScript, Python, C, C++, Java, PHP, and Algorithmic Pseudocode (`algo`).
 * **Smart Lexer / محلل لغوي ذكي:** Handles Franco-Arabic digits (e.g., `5ayb`, `3lik`, `s7i7`) and RTL Arabic / Tifinagh scripts natively.
 * **Web Editions (Offline-First PWA):**
-  * **Desktop & Tablet Edition (`apps/web-lab-next`):** Svelte 5 + Vite 8 + sandboxed Web Worker + Kid Robot Studio + SRS Notebook.
+  * **Unified Responsive Classroom Platform (`apps/web-lab-next`):** Svelte 5 + Vite 8 + sandboxed Web Worker supporting Mobile, Tablet, and Desktop (`student`, `teacher`, `projector` modes), 7 UI languages, Adaptive Kid Studio, and offline `.bayda-session.json` sessions.
   * **Mobile Classic Edition (`apps/web-lab`):** Lightweight mobile-optimized PWA served at `/mobile/`.
-* **Verified & Tested / مختبر بالكامل:** **362 unit tests across 28 test suites** (`vitest`), plus SHA-256 package integrity checks.
+* **Verified & Tested / مختبر بالكامل:** **371+ unit tests across 30 test suites + Multi-viewport Playwright browser E2E** (`vitest`), plus SHA-256 package integrity checks.
 
 ---
 
@@ -77,6 +77,14 @@ getDialectInfo("tn-latn");
 
 كل المسار يمرّ عبر `translate()`: `packages/*.json → loader → lexer → normalizer → program.ts → writers`.
 راجع [`ARCHITECTURE.md`](./ARCHITECTURE.md) للتفاصيل.
+
+---
+
+## For Schools & Educators / اعتماد المدارس والمعلّمين
+
+* **Student Code Ownership (Runtime Output Exemption):** Every program written by students and all transpiled code (`JS, Python, C, C++, Java, PHP, Algo`) belong **100% to the student and school** without any AGPL copyleft obligations.
+* **Zero-Server Classroom Workflow:** Follow [`docs/TEACHER_GUIDE.md`](./docs/TEACHER_GUIDE.md) to run offline lessons, lock student editors, and share `.bayda-session.json` lessons.
+* **Security Policy:** See [`SECURITY.md`](./SECURITY.md).
 
 ---
 

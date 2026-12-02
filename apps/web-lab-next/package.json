@@ -7,13 +7,15 @@
     "dev": "vite --configLoader native",
     "build": "RAYON_NUM_THREADS=1 vite build --configLoader native",
     "preview": "vite preview --configLoader native",
-    "lint": "eslint src"
+    "lint": "eslint src",
+    "test:e2e": "playwright test"
   },
   "keywords": [],
   "type": "module",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@lucide/svelte": "^1.83.0",
+    "@playwright/test": "^1.65.2",
     "@sveltejs/vite-plugin-svelte": "^7.3.2",
     "@tsconfig/svelte": "^5.0.9",
     "@typescript-eslint/eslint-plugin": "^8.74.0",

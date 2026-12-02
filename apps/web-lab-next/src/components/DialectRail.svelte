@@ -29,7 +29,7 @@
   <div class="rail-inner">
     <div class="flag-strip" role="tablist" aria-label={t(locale, 'dialectLabel')}>
       {#each DIALECT_FAMILIES as fam (fam.familyId)}
-        <button type="button" role="tab" aria-selected={activeFamily.familyId === fam.familyId} aria-label={getFamilyLabel(fam, locale)} class="flag-circle-btn" class:selected={activeFamily.familyId === fam.familyId} onclick={() => { selectFamily(fam); }} use:tip={getFamilyLabel(fam, locale) + ' — ' + fam.regionAr}>
+        <button type="button" role="tab" aria-selected={activeFamily.familyId === fam.familyId} aria-label={getFamilyLabel(fam, locale)} data-testid={`flag-${fam.familyId}`} class="flag-circle-btn" class:selected={activeFamily.familyId === fam.familyId} onclick={() => { selectFamily(fam); }} use:tip={getFamilyLabel(fam, locale) + ' — ' + fam.regionAr}>
           <img src={resolveAsset(fam.flagSrc)} alt={getFamilyLabel(fam, locale)} class="flag-circle-img" loading="lazy" />
         </button>
       {/each}
@@ -37,7 +37,7 @@
     <div class="rail-controls">
       <div class="script-switch" role="group" aria-label={t(locale, 'scriptLabel')}>
         {#each activeFamily.variants as variant (variant.id)}
-          <button type="button" class="script-btn" class:active={dialectId === variant.id} onclick={() => { onSelectDialect(variant.id); }}>{SCRIPT_LABELS[variant.script][locale]}</button>
+          <button type="button" data-testid={`script-${variant.id}`} class="script-btn" class:active={dialectId === variant.id} onclick={() => { onSelectDialect(variant.id); }}>{SCRIPT_LABELS[variant.script][locale]}</button>
         {/each}
       </div>
       <button type="button" class="pack-dl-btn" class:installed={hasPackInstalled} onclick={onDownloadDialect} disabled={downloadingPack} use:tip={t(locale, 'packInstall')}>
@@ -45,7 +45,7 @@
         <span>{downloadingPack ? '...' : hasPackInstalled ? t(locale, 'packInstalled') : t(locale, 'packInstall')}</span>
       </button>
       <div class="mgr-wrap">
-        <button type="button" class="pack-dl-btn" onclick={() => (managerOpen = managerOpen === false)} aria-expanded={managerOpen} use:tip={t(locale, 'packManager')}>
+        <button type="button" class="pack-dl-btn" data-testid="pack-manager-btn" onclick={() => (managerOpen = managerOpen === false)} aria-expanded={managerOpen} use:tip={t(locale, 'packManager')}>
           <Layers size={15} aria-hidden="true" /><span>{t(locale, 'packManager')}</span>
         </button>
         {#if managerOpen}
