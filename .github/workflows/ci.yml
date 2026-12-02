@@ -16,6 +16,52 @@ jobs:
         with:
           node-version: '20'
       - name: Install dependencies
-        run: npm install
+        run: npm ci
       - name: Run tests
         run: npm test
+
+  web_lab_next_quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install root & build core
+        run: npm ci && npm run build && npm run lab:build
+      - name: Install web-lab-next
+        working-directory: apps/web-lab-next
+        run: npm ci
+      - name: Lint & Typecheck & Build
+        run: |
+          npm --prefix apps/web-lab-next run lint
+          ./node_modules/.bin/tsc -p apps/web-lab-next/tsconfig.json --noEmit
+          npm --prefix apps/web-lab-next run build
+
+  e2e_browser_matrix:
+    needs: web_lab_next_quality
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install & Build App
+        run: |
+          npm ci && npm run build && npm run lab:build
+          npm --prefix apps/web-lab-next ci
+          npm --prefix apps/web-lab-next run build
+      - name: Install Chromium for Playwright
+        working-directory: apps/web-lab-next
+        run: npx playwright install --with-deps chromium
+      - name: Run Multi-Viewport Browser E2E
+        working-directory: apps/web-lab-next
+        run: npm run test:e2e
+      - name: Upload Playwright Report on Failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: apps/web-lab-next/playwright-report/

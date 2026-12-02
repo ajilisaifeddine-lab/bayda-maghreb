@@ -56,7 +56,7 @@
     <div class="search-wrap">
       <Search size={15} aria-hidden="true" />
       <input type="search" bind:value={dictSearch} placeholder={t(locale, 'searchDict')} />
-      <button type="button" class="suggest-cta" onclick={() => (showSuggest = true)} use:tip={t(locale, 'suggestWord')}><Plus size={13} aria-hidden="true" /><span>{t(locale, 'suggestWord').replace('+ ', '')}</span></button>
+      <button type="button" data-testid="suggest-word-btn" class="suggest-cta" onclick={() => (showSuggest = true)} use:tip={t(locale, 'suggestWord')}><Plus size={13} aria-hidden="true" /><span>{t(locale, 'suggestWord').replace('+ ', '')}</span></button>
     </div>
     <div class="filter-row">
       <button type="button" class:active={filterMode === 'all'} onclick={() => (filterMode = 'all')}>{t(locale, 'filterAll')}</button>

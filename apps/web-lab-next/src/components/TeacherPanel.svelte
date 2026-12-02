@@ -45,11 +45,11 @@
   </div>
   <div class="teacher-actions">
     <button type="button" class="t-btn" class:active={classroom.showTeacherNotes} onclick={() => { classroom.showTeacherNotes = classroom.showTeacherNotes === false; persistClassroom(); }}><Lightbulb size={14} /><span>{tc(locale, 'teacherNotes')}</span></button>
-    <button type="button" class="t-btn" class:locked={classroom.session.lockedEditor} onclick={() => { setEditorLocked(classroom.session.lockedEditor === false); }}>{#if classroom.session.lockedEditor}<Lock size={14} /><span>{tc(locale, 'unlockEditor')}</span>{:else}<Unlock size={14} /><span>{tc(locale, 'lockEditor')}</span>{/if}</button>
+    <button type="button" data-testid="teacher-lock-btn" class="t-btn" class:locked={classroom.session.lockedEditor} onclick={() => { setEditorLocked(classroom.session.lockedEditor === false); }}>{#if classroom.session.lockedEditor}<Lock size={14} /><span>{tc(locale, 'unlockEditor')}</span>{:else}<Unlock size={14} /><span>{tc(locale, 'lockEditor')}</span>{/if}</button>
     <button type="button" class="t-btn" onclick={handlePersonaToggle}><ArrowLeftRight size={14} /><span>{classroom.persona === 'presenting' ? tc(locale, 'teacherPresenting') : tc(locale, 'teacherPracticing')}</span></button>
-    <button type="button" class="t-btn" onclick={downloadSession}><Download size={14} /><span>{tc(locale, 'saveSession')}</span></button>
+    <button type="button" data-testid="teacher-export-btn" class="t-btn" onclick={downloadSession}><Download size={14} /><span>{tc(locale, 'saveSession')}</span></button>
     <button type="button" class="t-btn" onclick={() => fileInput?.click()}><Upload size={14} /><span>{tc(locale, 'openSession')}</span></button>
-    <input bind:this={fileInput} type="file" accept=".json" hidden onchange={handleImport} />
+    <input data-testid="teacher-import-input" bind:this={fileInput} type="file" accept=".json" hidden onchange={handleImport} />
     <button type="button" class="t-btn primary" onclick={copySessionLink}><Share2 size={14} /><span>{tc(locale, 'shareSession')}</span></button>
   </div>
   {#if classroom.showTeacherNotes}
