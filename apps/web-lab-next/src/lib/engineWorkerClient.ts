@@ -18,6 +18,7 @@ export class EngineWorkerClient {
   private pending = new Map<number, { resolve: (v: any) => void; reject: (e: Error) => void; timer: number }>();
   private cachedPacks: unknown[] = [];
   private cachedLessons: Array<{ id: string; lessons: unknown }> = [];
+  private lastDialectId: string | null = null;
 
   constructor() {
     this.worker = this.spawn();
@@ -58,7 +59,8 @@ export class EngineWorkerClient {
             lessons: this.cachedLessons
           });
         }
-        reject(new Error('انتهت مهلة التنفيذ (تم إيقاف الحلقة تلقائياً لحماية المتصفح).'));
+        if (this.lastDialectId) { this.worker.postMessage({ id: ++this.seq, type: 'SET_DIALECT', dialectId: this.lastDialectId }); }
+          reject(new Error('انتهت مهلة التنفيذ (تم إيقاف الحلقة تلقائياً لحماية المتصفح).'));
       }, timeoutMs);
 
       this.pending.set(id, { resolve, reject, timer });
@@ -78,6 +80,7 @@ export class EngineWorkerClient {
     hasPack: boolean;
     hasLessons: boolean;
   }> {
+    this.lastDialectId = dialectId;
     return this.call({ type: 'SET_DIALECT', dialectId });
   }
 
@@ -100,6 +103,7 @@ export class EngineWorkerClient {
   }
 
   installLessons(dialectId: string, lessons: unknown) {
+    this.cachedLessons = this.cachedLessons.filter((l) => !(l.id === dialectId));
     this.cachedLessons.push({ id: dialectId, lessons });
     return this.call<{ check: { ok: boolean; error?: string } }>({
       type: 'INSTALL_LESSONS',
