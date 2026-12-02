@@ -158,6 +158,6 @@
   .shortcuts-box { display: flex; flex-direction: column; gap: 4px; padding: 8px; border-radius: 8px; background: var(--bg); }
   .sc-row { display: flex; justify-content: space-between; font-size: 0.78rem; }
   @media (max-width: 1180px) { .topbar-inner { flex-wrap: wrap; } .main-nav { order: 3; width: 100%; border-top: 1px solid var(--border); padding-top: 6px; } }
-  @media (max-width: 767px) { .settings-popover { position: fixed; left: 50%; right: auto; inset-inline-end: auto; transform: translateX(-50%); top: 72px; width: min(340px, calc(100vw - 24px)); max-height: 76vh; overflow-y: auto; } }
+  @media (max-width: 767px) { .settings-popover { position: fixed; inset-inline-start: 12px; inset-inline-end: 12px; margin-inline: auto; transform: none; top: 72px; width: min(340px, calc(100vw - 24px)); max-height: 76vh; overflow-y: auto; } }
 @media (max-width: 560px) { .role-txt { display: none; } }
 </style>

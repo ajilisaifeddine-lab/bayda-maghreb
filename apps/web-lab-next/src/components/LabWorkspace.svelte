@@ -136,14 +136,19 @@
   });
   $effect(() => { syncSessionContext(dialectId, mode, code); });
   function refreshNotebook() { nbEntries = notebook.entries(); nbDueCount = notebook.counts().due; }
+  let dialectEpoch = 0;
   async function selectDialect(id: string, forceSample = false) {
+    const epoch = ++dialectEpoch;
     dialectId = id; if (Boolean(client) === false) return;
     const res = await client!.setDialect(id);
+    if ((epoch === dialectEpoch) === false) return;
     dialectSource = res.state.source; keywords = res.state.keywords || {}; vocabulary = res.state.vocabulary || {};
     hasPackInstalled = res.hasPack; hasLessonsInstalled = res.hasLessons;
     if (res.hasPack && installedVariantIds.includes(id) === false) installedVariantIds = [...installedVariantIds, id];
     if (res.sample && (forceSample || code.trim().length === 0 || code === lastSample)) { code = res.sample; lastSample = res.sample; } else if (res.sample) { lastSample = res.sample; }
-    collectedInputs = []; await executeCurrentCode(code, targetLang, []); await refreshLessons();
+    collectedInputs = []; await executeCurrentCode(code, targetLang, []);
+    if ((epoch === dialectEpoch) === false) return;
+    await refreshLessons();
   }
   async function executeCurrentCode(src = code, lang = targetLang, inputs = collectedInputs) {
     if (Boolean(client) === false) return;

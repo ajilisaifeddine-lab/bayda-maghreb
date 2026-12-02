@@ -29,14 +29,14 @@ test('Desktop 1440px: flags, worker run, socratic fix, loop guard, share hash', 
 
   await page.getByTestId('flag-kab').click();
   await page.getByTestId('script-kab-tifinagh').click();
-  await expect(page.locator('textarea.code-input')).toContainText('ⴽⵜⴰⴱ');
+  await expect(page.locator('textarea.code-input')).toHaveValue(/ⴽⵜⴰⴱ/);
   await page.getByTestId('run-code-btn').click();
   await expect(page.locator('.console-lines')).toContainText('ⴰⵣⵓⵍ');
 
   await page.getByTestId('flag-ma').click();
   await page.getByTestId('script-ma-latn').click();
   const editor = page.locator('textarea.code-input');
-  await expect(editor).toContainText('goul');
+  await expect(editor).toHaveValue(/goul/);
   await editor.fill('goul("fixed")'.slice(0, -1));
   await page.getByTestId('run-code-btn').click();
   await expect(page.locator('.console-error')).toBeVisible();
