@@ -15,9 +15,10 @@ export interface LessonsViewPayload {
 export class EngineWorkerClient {
   private worker: Worker;
   private seq = 0;
-  private pending = new Map<number, { resolve: (v: any) => void; reject: (e: Error) => void; timer: number }>();
+  private pending = new Map<number, { resolve: (v: unknown) => void; reject: (e: Error) => void; timer: number }>();
   private cachedPacks: unknown[] = [];
   private cachedLessons: Array<{ id: string; lessons: unknown }> = [];
+  private lastDialectId: string | null = null;
 
   constructor() {
     this.worker = this.spawn();
@@ -25,7 +26,7 @@ export class EngineWorkerClient {
 
   private spawn(): Worker {
     const w = new Worker(new URL('../workers/engine.worker.ts', import.meta.url), { type: 'module' });
-    w.onmessage = (ev: MessageEvent<{ id: number; ok: boolean; error?: string; [k: string]: any }>) => {
+    w.onmessage = (ev: MessageEvent<{ id: number; ok: boolean; error?: string; [k: string]: unknown }>) => {
       const entry = this.pending.get(ev.data.id);
       if (!entry) return;
       clearTimeout(entry.timer);
@@ -58,10 +59,11 @@ export class EngineWorkerClient {
             lessons: this.cachedLessons
           });
         }
-        reject(new Error('انتهت مهلة التنفيذ (تم إيقاف الحلقة تلقائياً لحماية المتصفح).'));
+        if (this.lastDialectId) { this.worker.postMessage({ id: ++this.seq, type: 'SET_DIALECT', dialectId: this.lastDialectId }); }
+          reject(new Error('انتهت مهلة التنفيذ (تم إيقاف الحلقة تلقائياً لحماية المتصفح).'));
       }, timeoutMs);
 
-      this.pending.set(id, { resolve, reject, timer });
+      this.pending.set(id, { resolve: resolve as (v: unknown) => void, reject, timer });
       this.worker.postMessage({ id, ...payload });
     });
   }
@@ -78,6 +80,7 @@ export class EngineWorkerClient {
     hasPack: boolean;
     hasLessons: boolean;
   }> {
+    this.lastDialectId = dialectId;
     return this.call({ type: 'SET_DIALECT', dialectId });
   }
 
@@ -100,6 +103,7 @@ export class EngineWorkerClient {
   }
 
   installLessons(dialectId: string, lessons: unknown) {
+    this.cachedLessons = this.cachedLessons.filter((l) => !(l.id === dialectId));
     this.cachedLessons.push({ id: dialectId, lessons });
     return this.call<{ check: { ok: boolean; error?: string } }>({
       type: 'INSTALL_LESSONS',

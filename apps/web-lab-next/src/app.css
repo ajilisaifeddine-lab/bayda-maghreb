@@ -54,3 +54,108 @@ code, pre, textarea.code-font {
   font-family: var(--font-code);
   font-variant-numeric: tabular-nums;
 }
+
+:root {
+  --editor-font-size: 15px;
+  --tok-kw: rgb(29, 78, 216);
+  --tok-str: rgb(4, 120, 87);
+  --tok-num: rgb(180, 83, 9);
+  --tok-cmt: rgb(100, 116, 139);
+  --tok-brk: rgb(109, 40, 217);
+}
+html.dark {
+  --tok-kw: rgb(96, 165, 250);
+  --tok-str: rgb(52, 211, 153);
+  --tok-num: rgb(251, 191, 36);
+  --tok-cmt: rgb(148, 163, 184);
+  --tok-brk: rgb(192, 132, 252);
+}
+html[data-contrast="on"] {
+  --border: rgb(71, 85, 105);
+  --text: rgb(2, 6, 23);
+}
+html.dark[data-contrast="on"] {
+  --border: rgb(148, 163, 184);
+  --text: rgb(255, 255, 255);
+}
+html[data-colorblind="on"] {
+  --primary: rgb(0, 114, 178);
+  --success: rgb(0, 158, 115);
+  --danger: rgb(213, 94, 0);
+}
+html[data-dyslexic="on"] body {
+  letter-spacing: 0.035em;
+  word-spacing: 0.12em;
+  line-height: 1.75;
+}
+html[data-reduce-motion="on"] *,
+html[data-reduce-motion="on"] *::before,
+html[data-reduce-motion="on"] *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+.tok-kw { color: var(--tok-kw); font-weight: 700; }
+.tok-str { color: var(--tok-str); }
+.tok-num { color: var(--tok-num); }
+.tok-cmt { color: var(--tok-cmt); font-style: italic; }
+.tok-brk { color: var(--tok-brk); font-weight: 600; }
+
+.bayda-tip {
+  position: fixed;
+  z-index: 120;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 280px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgb(15, 23, 42);
+  color: rgb(248, 250, 252);
+  border: 1px solid rgb(51, 65, 85);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.35;
+  box-shadow: 0 8px 20px rgba(2, 6, 23, 0.22);
+}
+.bayda-tip[hidden] { display: none; }
+.bayda-tip kbd {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.14);
+  font-family: var(--font-code);
+  font-size: 0.7rem;
+}
+
+
+:root {
+  --font-display: 'Cairo', 'Noto Sans Tifinagh', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans Arabic', 'Noto Sans Tifinagh', system-ui, sans-serif;
+  --font-code: 'JetBrains Mono', 'Noto Sans Tifinagh', ui-monospace, monospace;
+  --console-dark-bg: rgb(9, 13, 22);
+  --console-dark-fg: rgb(74, 222, 128);
+}
+html, body { overflow-x: clip; }
+.app-container { min-height: 100dvh; display: flex; flex-direction: column; }
+.app-container.mode-teacher .console-high-contrast,
+.app-container.mode-projector .console-high-contrast {
+  background: var(--console-dark-bg);
+  color: var(--console-dark-fg);
+  border-color: rgb(30, 41, 59);
+}
+.app-container.mode-projector .intro-strip,
+.app-container.mode-projector .dialect-rail,
+.app-container.mode-projector .site-footer {
+  display: none;
+}
+.app-container.mode-projector .projector-output-text {
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 1.35;
+}
+.app-container.mode-projector .projector-code-text {
+  font-size: clamp(1.35rem, 2.6vw, 2.25rem);
+  line-height: 1.55;
+}
+@media (max-width: 767px) {
+  button, select, [role='tab'] { min-height: 44px; }
+}

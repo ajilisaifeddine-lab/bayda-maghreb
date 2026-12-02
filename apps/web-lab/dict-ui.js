@@ -510,3 +510,208 @@ document.getElementById("dc-search")?.addEventListener("input", () => dcRenderCh
 window.dcForceRender = function() {
     if (typeof dcRenderChips === "function") dcRenderChips();
 };
+
+/* === SW_SUGGEST_MOBILE === */
+function swMountSuggest() {
+  var openBtn = document.getElementById("sw-open-btn");
+  var SW = window.BaydaSuggestWord;
+  if (openBtn === null || SW === undefined || openBtn.dataset.swReady === "1") return;
+  openBtn.dataset.swReady = "1";
+
+  var ov = null;
+  var selDialect = null;
+  var syncFn = null;
+
+  function closeModal() {
+    if (ov === null) return;
+    ov.remove();
+    ov = null;
+    document.removeEventListener("keydown", onEsc);
+    openBtn.focus();
+  }
+
+  function onEsc(e) {
+    if (e.key === "Escape") closeModal();
+  }
+
+  function openModal() {
+    if (dcIsKid() || ov !== null) return;
+    ov = document.createElement("div");
+    ov.className = "swm-ov";
+    ov.setAttribute("role", "presentation");
+
+    var dlg = document.createElement("div");
+    dlg.className = "swm-dialog";
+    dlg.setAttribute("role", "dialog");
+    dlg.setAttribute("aria-modal", "true");
+    dlg.setAttribute("aria-label", "اقترح كلمة بلهجتك");
+
+    var head = document.createElement("div");
+    head.className = "swm-head";
+    var h3 = document.createElement("h3");
+    h3.textContent = "+ اقترح كلمة أو تصحيحاً";
+    var xBtn = document.createElement("button");
+    xBtn.type = "button";
+    xBtn.className = "swm-x";
+    xBtn.setAttribute("aria-label", "إغلاق");
+    xBtn.textContent = "×";
+    xBtn.addEventListener("click", closeModal);
+    head.appendChild(h3);
+    head.appendChild(xBtn);
+    dlg.appendChild(head);
+
+    var rule = document.createElement("p");
+    rule.className = "swm-rule";
+    rule.textContent = "حروف عربية/لاتينية/تيفيناغ وأرقام الفرانكو فقط (2–32 حرفاً). تُمنع الروابط ووسوم HTML ورموز العمليات.";
+    dlg.appendChild(rule);
+
+    function mkField(title, el, maxLen) {
+      var wrap = document.createElement("label");
+      wrap.className = "swm-lbl";
+      var top = document.createElement("span");
+      top.className = "swm-row";
+      var name = document.createElement("span");
+      name.textContent = title;
+      top.appendChild(name);
+      var cnt = null;
+      if (maxLen > 0) {
+        cnt = document.createElement("span");
+        cnt.className = "swm-cnt";
+        cnt.textContent = "0/" + maxLen;
+        top.appendChild(cnt);
+      }
+      wrap.appendChild(top);
+      el.className = "swm-in";
+      wrap.appendChild(el);
+      dlg.appendChild(wrap);
+      return cnt;
+    }
+
+    selDialect = document.createElement("select");
+    Object.keys(SW.DIALECT_OPTION_LABELS).forEach(function (id) {
+      var opt = document.createElement("option");
+      opt.value = id;
+      opt.textContent = SW.DIALECT_OPTION_LABELS[id];
+      selDialect.appendChild(opt);
+    });
+    if (typeof window.currentDialect === "string" && SW.DIALECT_OPTION_LABELS[window.currentDialect]) {
+      selDialect.value = window.currentDialect;
+    }
+    mkField("اللهجة", selDialect, 0);
+
+    var selKind = document.createElement("select");
+    Object.keys(SW.KIND_OPTION_LABELS).forEach(function (k) {
+      var opt = document.createElement("option");
+      opt.value = k;
+      opt.textContent = SW.KIND_OPTION_LABELS[k];
+      selKind.appendChild(opt);
+    });
+    mkField("نوع الاقتراح", selKind, 0);
+
+    var inWord = document.createElement("input");
+    inWord.type = "text";
+    inWord.maxLength = SW.LIMITS.wordMax;
+    inWord.placeholder = "مثال: اطبع / ktab / ⴰⵔⵓ";
+    var cntWord = mkField("الكلمة المقترحة", inWord, SW.LIMITS.wordMax);
+
+    var inConcept = document.createElement("input");
+    inConcept.type = "text";
+    inConcept.maxLength = SW.LIMITS.conceptMax;
+    inConcept.placeholder = "مثال: print / if / while";
+    var cntConcept = mkField("المفهوم أو المعنى (اختياري)", inConcept, SW.LIMITS.conceptMax);
+
+    var inExample = document.createElement("input");
+    inExample.type = "text";
+    inExample.maxLength = SW.LIMITS.exampleMax;
+    inExample.placeholder = "مثال: ktab salam";
+    var cntExample = mkField("مثال قصير (اختياري)", inExample, SW.LIMITS.exampleMax);
+
+    var termsLbl = document.createElement("label");
+    termsLbl.className = "swm-terms";
+    var inTerms = document.createElement("input");
+    inTerms.type = "checkbox";
+    var termsTxt = document.createElement("span");
+    termsTxt.textContent = "كلمة تعليمية لائقة بلا روابط، وأوافق على رخصة AGPL-3.0.";
+    termsLbl.appendChild(inTerms);
+    termsLbl.appendChild(termsTxt);
+    dlg.appendChild(termsLbl);
+
+    var errEl = document.createElement("p");
+    errEl.className = "swm-err";
+    errEl.hidden = true;
+    dlg.appendChild(errEl);
+
+    var acts = document.createElement("div");
+    acts.className = "swm-acts";
+    var goLink = document.createElement("a");
+    goLink.className = "swm-go disabled";
+    goLink.target = "_blank";
+    goLink.rel = "noopener noreferrer";
+    goLink.textContent = "أكمل الحقول للمتابعة";
+    var copyBtn = document.createElement("button");
+    copyBtn.type = "button";
+    copyBtn.className = "swm-copy";
+    copyBtn.textContent = "نسخ النص";
+    copyBtn.disabled = true;
+    acts.appendChild(goLink);
+    acts.appendChild(copyBtn);
+    dlg.appendChild(acts);
+
+    var lastPreview = "";
+    syncFn = function () {
+      cntWord.textContent = inWord.value.trim().length + "/" + SW.LIMITS.wordMax;
+      cntConcept.textContent = inConcept.value.trim().length + "/" + SW.LIMITS.conceptMax;
+      cntExample.textContent = inExample.value.trim().length + "/" + SW.LIMITS.exampleMax;
+      var res = SW.buildDialectWordIssueUrl({
+        dialectId: selDialect.value,
+        kind: selKind.value,
+        word: inWord.value,
+        concept: inConcept.value,
+        example: inExample.value,
+        termsAccepted: inTerms.checked
+      });
+      if (res.ok) {
+        errEl.hidden = true;
+        goLink.href = res.url;
+        goLink.classList.remove("disabled");
+        goLink.textContent = "فتح في GitHub ↗";
+        copyBtn.disabled = false;
+        lastPreview = res.preview;
+      } else {
+        var showErr = inWord.value.length > 0 || inTerms.checked;
+        errEl.hidden = showErr === false;
+        errEl.textContent = res.error;
+        goLink.removeAttribute("href");
+        goLink.classList.add("disabled");
+        goLink.textContent = "أكمل الحقول للمتابعة";
+        copyBtn.disabled = true;
+        lastPreview = "";
+      }
+    };
+
+    [selDialect, selKind, inWord, inConcept, inExample, inTerms].forEach(function (el) {
+      el.addEventListener("input", syncFn);
+      el.addEventListener("change", syncFn);
+    });
+
+    copyBtn.addEventListener("click", function () {
+      if (lastPreview.length === 0 || navigator.clipboard === undefined) return;
+      navigator.clipboard.writeText(lastPreview).then(function () {
+        copyBtn.textContent = "تم النسخ ✓";
+        setTimeout(function () { copyBtn.textContent = "نسخ النص"; }, 1600);
+      }).catch(function () {});
+    });
+
+    ov.addEventListener("click", function (e) { if (e.target === ov) closeModal(); });
+    document.addEventListener("keydown", onEsc);
+    ov.appendChild(dlg);
+    document.body.appendChild(ov);
+    syncFn();
+    inWord.focus();
+  }
+
+  openBtn.addEventListener("click", openModal);
+}
+
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", swMountSuggest);
+else swMountSuggest();

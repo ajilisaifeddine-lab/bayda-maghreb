@@ -55,7 +55,7 @@ export default defineConfig({
       workbox: {
         mode: 'development',
         cleanupOutdatedCaches: true,
-        navigateFallbackDenylist: [/^\/bayda-maghreb\/mobile\//, /^\/bayda-maghreb\/apps\/web-lab\//],
+        navigateFallbackDenylist: [/^\/bayda-maghreb\/mobile($|\/)/, /^\/bayda-maghreb\/apps\/web-lab\//],
         globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,woff2}'],
         runtimeCaching: [
           {

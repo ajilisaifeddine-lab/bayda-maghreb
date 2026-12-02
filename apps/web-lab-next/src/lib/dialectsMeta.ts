@@ -1,6 +1,7 @@
 export type TargetLangId = 'js' | 'py' | 'algo' | 'c' | 'cpp' | 'java' | 'php';
 export type LearningModeId = 'kid' | 'beginner' | 'pro';
-export type UiLocale = 'ar' | 'fr' | 'en';
+import type { UiLocale } from './i18n';
+export type { UiLocale };
 export type ScriptKind = 'latn' | 'arab' | 'tifinagh';
 
 export interface DialectVariantMeta {
@@ -125,10 +126,10 @@ export function findDialectBundle(id: string) {
   return ALL_DIALECT_VARIANTS.find((v) => v.id === id) ?? ALL_DIALECT_VARIANTS[0];
 }
 
-export const SCRIPT_LABELS: Record<ScriptKind, { ar: string; fr: string; en: string }> = {
-  latn: { ar: 'لاتيني', fr: 'Latin', en: 'Latin' },
-  arab: { ar: 'حرف عربي', fr: 'Arabe', en: 'Arabic' },
-  tifinagh: { ar: 'تيفيناغ ⵣ', fr: 'Tifinagh ⵣ', en: 'Tifinagh ⵣ' }
+export const SCRIPT_LABELS: Record<ScriptKind, Record<UiLocale, string>> = {
+  latn: { ar: 'لاتيني', fr: 'Latin', en: 'Latin', es: 'Latino', it: 'Latino', de: 'Lateinisch', nl: 'Latijn' },
+  arab: { ar: 'حرف عربي', fr: 'Arabe', en: 'Arabic', es: 'Árabe', it: 'Arabo', de: 'Arabisch', nl: 'Arabisch' },
+  tifinagh: { ar: 'تيفيناغ ⵣ', fr: 'Tifinagh ⵣ', en: 'Tifinagh ⵣ', es: 'Tifinagh ⵣ', it: 'Tifinagh ⵣ', de: 'Tifinagh ⵣ', nl: 'Tifinagh ⵣ' }
 };
 
 export const TIFINAGH_CHARS = [
@@ -173,3 +174,20 @@ export const LEARNING_MODES: Array<{ id: LearningModeId; labelAr: string; labelF
   { id: 'beginner', labelAr: 'مبتدئ', labelFr: 'Débutant', labelEn: 'Beginner' },
   { id: 'pro', labelAr: 'محترف', labelFr: 'Avancé', labelEn: 'Pro' }
 ];
+
+export function getFamilyLabel(fam: DialectFamily, locale: UiLocale): string {
+  if (locale === 'ar') return fam.nameAr;
+  if (locale === 'fr') return fam.nameFr;
+  return fam.nameEn;
+}
+export function getBundleLabel(bundle: { nameAr: string; nameFr: string; nameEn: string }, locale: UiLocale): string {
+  if (locale === 'ar') return bundle.nameAr;
+  if (locale === 'fr') return bundle.nameFr;
+  return bundle.nameEn;
+}
+
+export function resolveAsset(rel: string): string {
+  const clean = rel.replace(/^\/+/, '');
+  const envBase = (import.meta as { env?: { BASE_URL?: string } }).env?.BASE_URL || '/';
+  return envBase.endsWith('/') ? envBase + clean : envBase + '/' + clean;
+}

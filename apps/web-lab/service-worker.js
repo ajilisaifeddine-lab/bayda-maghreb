@@ -1,4 +1,4 @@
-const CACHE_NAME="bayda-cache-v7";
+const CACHE_NAME="bayda-cache-v8";
 const ASSETS=["./","./about.js","./dict-ui.js","./engine.bundle.js","./i18n.js","./index.html","./kid-fun.css","./kid-fun.js","./kid-mode.js","./kid-studio.js","./kid-ui.css","./kid-ui.js","./lang-picker.js","./manifest.json","./notebook-ui.js","./polish.css","./settings.js","./style.css","./tooltip.js","./ui.js","./assets/amazigh.png","./assets/apple-touch-icon.png","./assets/dz.png","./assets/icon-192.png","./assets/icon-512.png","./assets/icon-maskable-512.png","./assets/kabyle.png","./assets/logo.png","./assets/ly.png","./assets/ma.png","./assets/mascot.webp","./assets/mr.png","./assets/tn.png"];
 const CORE=ASSETS.filter(a=>!/512|apple-touch|mascot/.test(a));
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE_NAME).then(c=>c.addAll(CORE)));});
