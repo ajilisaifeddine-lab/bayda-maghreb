@@ -361,7 +361,7 @@ export function executeAst(
   const evalArg = (a: Arg): unknown => {
     if (a.type === "String") return a.value;
     if (a.type === "Number") return Number(a.value);
-    return evalTokens(a.tokens);
+    return a.type === "Raw" ? evalTokens(a.tokens) : undefined;
   };
   const evalExpr = (e: Expr): unknown => evalTokens(e.tokens);
 
