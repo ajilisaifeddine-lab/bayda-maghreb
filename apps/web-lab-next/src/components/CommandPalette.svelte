@@ -3,7 +3,7 @@
   import X from '@lucide/svelte/icons/x';
   import { t, UI_LANGUAGES, type UiLocale } from '../lib/i18n';
   import { ALL_DIALECT_VARIANTS, getBundleLabel } from '../lib/dialectsMeta';
-  import { setAppRole, type AppRole } from '../lib/classroomSession.svelte';
+  import { setAppRole } from '../lib/classroomSession.svelte';
   export interface CommandAction { id: string; label: string; group: string; run: () => void; }
   interface Props {
     open: boolean; locale: UiLocale; onClose: () => void;

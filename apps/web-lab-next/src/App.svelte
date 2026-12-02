@@ -18,7 +18,8 @@
   let toastMessage = $state('');
   let offline = $state(false);
   let needRefresh = $state(false);
-  let deferredInstallPrompt: any = null;
+  interface InstallPromptEv extends Event { prompt: () => Promise<void>; }
+  let deferredInstallPrompt: InstallPromptEv | null = null;
   let canInstallPwa = $state(false);
   let updateSwFn: ((reload?: boolean) => Promise<void>) | null = null;
   let toastTimer: number | null = null;
@@ -52,7 +53,7 @@
     offline = navigator.onLine === false;
     const onOffline = () => { offline = true; };
     const onOnline = () => { offline = false; };
-    const onBeforeInstall = (e: Event) => { e.preventDefault(); deferredInstallPrompt = e; canInstallPwa = true; };
+    const onBeforeInstall = (e: Event) => { e.preventDefault(); deferredInstallPrompt = e as InstallPromptEv; canInstallPwa = true; };
     const onKey = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); cmdOpen = cmdOpen === false; }
     };
@@ -61,7 +62,7 @@
     const loadedSession = hydrateClassroomFromLocation(window.location.search);
     if (loadedSession) {
       notify(tc(locale, 'openSession') + ': ' + (loadedSession.lessonTitle || loadedSession.className || loadedSession.dialectId));
-      window.setTimeout(() => window.dispatchEvent(new CustomEvent('bayda:apply-session', { detail: loadedSession })), 120);
+      
     }
     updateSwFn = registerSW({ onNeedRefresh() { needRefresh = true; }, onOfflineReady() { notify(t(locale, 'offlineReady')); } });
     return () => {

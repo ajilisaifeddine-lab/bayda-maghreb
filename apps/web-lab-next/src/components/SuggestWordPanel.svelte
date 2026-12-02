@@ -1,6 +1,5 @@
 <script lang="ts">
-  import { untrack } from 'svelte';
-  import Plus from '@lucide/svelte/icons/plus';
+    import Plus from '@lucide/svelte/icons/plus';
   import X from '@lucide/svelte/icons/x';
   import Send from '@lucide/svelte/icons/send';
   import Copy from '@lucide/svelte/icons/copy';
@@ -22,17 +21,13 @@
 
   let { dialectId, isArabScript, onClose }: Props = $props();
 
-  let targetDialect = $state(untrack(() => dialectId));
+  let targetDialect = $derived(dialectId);
   let kind = $state<SuggestKind>('new');
   let word = $state('');
   let concept = $state('');
   let example = $state('');
   let termsAccepted = $state(false);
   let copied = $state(false);
-
-  $effect(() => {
-    targetDialect = dialectId;
-  });
 
   let result = $derived(
     buildDialectWordIssueUrl({

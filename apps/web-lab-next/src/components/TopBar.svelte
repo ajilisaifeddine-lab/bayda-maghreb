@@ -14,7 +14,7 @@
   import X from '@lucide/svelte/icons/x';
   import RotateCcw from '@lucide/svelte/icons/rotate-ccw';
   import { UI_LANGUAGES, t, tc, type UiLocale } from '../lib/i18n';
-  import { prefs, localStats, savePrefs, resetPrefs, type ThemeMode } from '../lib/preferences.svelte';
+  import { prefs, localStats, savePrefs, resetPrefs } from '../lib/preferences.svelte';
   import { classroom, setAppRole, type AppRole } from '../lib/classroomSession.svelte';
   import { tip } from '../lib/tooltip';
   interface Props {

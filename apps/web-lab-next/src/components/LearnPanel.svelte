@@ -85,7 +85,7 @@
             type="button"
             class="lesson-nav-btn"
             class:active={selectedLessonId === lesson.id}
-            onclick={() => onSelectLesson(lesson.id)}
+            onclick={() => { onSelectLesson(lesson.id); }}
           >
             <span>{lesson.title}</span>
             {#if solvedIds.includes(lesson.id)}
@@ -148,14 +148,14 @@
                 type="button"
                 class="arrange-chip code-font"
                 disabled={arrangedIndices.includes(idx)}
-                onclick={() => onAddArrangeCard(idx)}
+                onclick={() => { onAddArrangeCard(idx); }}
               >
                 {card}
               </button>
             {/each}
           </div>
           <div class="arranged-preview code-font" dir={isArabScript ? 'rtl' : 'ltr'}>
-            {arrangedIndices.map((idx) => currentLesson!.cards![idx]).join(' ') || '// اختر البطاقات...'}
+            {arrangedIndices.map((idx) => currentLesson.cards![idx]).join(' ') || '// اختر البطاقات...'}
           </div>
         </div>
       {:else}
@@ -167,7 +167,7 @@
           spellcheck="false"
           placeholder={isArabScript ? 'قول("سلام")' : 'goul("salam")'}
           value={lessonCode}
-          oninput={(e) => onChangeLessonCode(e.currentTarget.value)}
+          oninput={(e) => { onChangeLessonCode(e.currentTarget.value); }}
         ></textarea>
       {/if}
 

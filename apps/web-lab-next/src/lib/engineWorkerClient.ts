@@ -15,7 +15,7 @@ export interface LessonsViewPayload {
 export class EngineWorkerClient {
   private worker: Worker;
   private seq = 0;
-  private pending = new Map<number, { resolve: (v: any) => void; reject: (e: Error) => void; timer: number }>();
+  private pending = new Map<number, { resolve: (v: unknown) => void; reject: (e: Error) => void; timer: number }>();
   private cachedPacks: unknown[] = [];
   private cachedLessons: Array<{ id: string; lessons: unknown }> = [];
   private lastDialectId: string | null = null;
@@ -26,7 +26,7 @@ export class EngineWorkerClient {
 
   private spawn(): Worker {
     const w = new Worker(new URL('../workers/engine.worker.ts', import.meta.url), { type: 'module' });
-    w.onmessage = (ev: MessageEvent<{ id: number; ok: boolean; error?: string; [k: string]: any }>) => {
+    w.onmessage = (ev: MessageEvent<{ id: number; ok: boolean; error?: string; [k: string]: unknown }>) => {
       const entry = this.pending.get(ev.data.id);
       if (!entry) return;
       clearTimeout(entry.timer);
@@ -63,7 +63,7 @@ export class EngineWorkerClient {
           reject(new Error('انتهت مهلة التنفيذ (تم إيقاف الحلقة تلقائياً لحماية المتصفح).'));
       }, timeoutMs);
 
-      this.pending.set(id, { resolve, reject, timer });
+      this.pending.set(id, { resolve: resolve as (v: unknown) => void, reject, timer });
       this.worker.postMessage({ id, ...payload });
     });
   }
