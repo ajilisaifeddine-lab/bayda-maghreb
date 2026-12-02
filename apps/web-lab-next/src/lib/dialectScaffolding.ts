@@ -75,14 +75,17 @@ export function getDialectKidLexicon(dialectId: string, state: Pick<DialectState
 
 export function getDialectAdaptedMiniGames(band: KidBand, state: DialectState) {
   const lex = getDialectKidLexicon(state.id || 'ma-latn', state);
-  const raw = buildMiniGamesForBand(band, state) as Record<string, any>;
+  interface RawPlank { id: string; label: string; code: string; }
+  interface RawBridge { goal?: string; planks: RawPlank[]; }
+  interface RawCond { after?: string; goal?: string; }
+  const raw = buildMiniGamesForBand(band, state) as { bridgeBuilder?: RawBridge[]; conditionLab?: RawCond[]; [k: string]: unknown };
   if (band === '6-7' && Array.isArray(raw.bridgeBuilder)) {
-    raw.bridgeBuilder = raw.bridgeBuilder.map((item: any, idx: number) => {
+    raw.bridgeBuilder = raw.bridgeBuilder.map((item: RawBridge, idx: number) => {
       if (idx === 0) {
         return {
           ...item,
           goal: `🐸 "${lex.jumpWord}" → 🎉 "${lex.winWord}"`,
-          planks: item.planks.map((p: any) =>
+          planks: item.planks.map((p: RawPlank) =>
             p.id === 'p1'
               ? { ...p, label: `🐸 "${lex.jumpWord}"`, code: `${lex.sayKw}(${JSON.stringify(lex.jumpWord)})` }
               : { ...p, label: `🎉 "${lex.winWord}"`, code: `${lex.sayKw}(${JSON.stringify(lex.winWord)})` }
@@ -92,7 +95,7 @@ export function getDialectAdaptedMiniGames(band: KidBand, state: DialectState) {
       return {
         ...item,
         goal: `🚪 ✅ → 🚀 "${lex.goWord}" → 🏆 "${lex.winWord}"`,
-        planks: item.planks.map((p: any) =>
+        planks: item.planks.map((p: RawPlank) =>
           p.id === 'p2'
             ? { ...p, label: `🚀 "${lex.goWord}"`, code: `  ${lex.sayKw}(${JSON.stringify(lex.goWord)})` }
             : p.id === 'p3'
@@ -103,7 +106,7 @@ export function getDialectAdaptedMiniGames(band: KidBand, state: DialectState) {
     });
   }
   if (band === '8-9' && Array.isArray(raw.conditionLab)) {
-    raw.conditionLab = raw.conditionLab.map((item: any, idx: number) => {
+    raw.conditionLab = raw.conditionLab.map((item: RawCond, idx: number) => {
       const okVal = idx === 0 ? lex.winWord : lex.goWord;
       const waitVal = lex.rain;
       return {
@@ -293,7 +296,7 @@ export function tokenizeDialectCode(code: string, keywords: Record<string, strin
 }
 
 function escHtml(s: string): string {
-  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
 export function highlightDialectHtml(code: string, keywords: Record<string, string>): string {

@@ -25,6 +25,7 @@
   }
   let { dialectId, keywords, vocabulary, isArabScript, dialectSource, downloadingPack, nbEntries, nbDueCount, reviewingEntry, showReviewMeaning, sideTab, locale = 'ar', onChangeTab, onInsert, onSaveWord, onDownloadDialect, onStartReview, onRevealReview, onAnswerReview, onRemoveEntry, onImportEntries }: Props = $props();
   let dictSearch = $state(''); let showSuggest = $state(false); let filterMode = $state<'all' | 'core'>('all'); let fileEl = $state<HTMLInputElement | null>(null);
+  const REV_LBL: Record<UiLocale, { rev: string; show: string; later: string; ok: string }> = { ar: { rev: "مراجعة", show: "إظهار المعنى", later: "لاحقاً", ok: "أعرفها" }, fr: { rev: "Réviser", show: "Afficher", later: "Plus tard", ok: "Acquis" }, en: { rev: "Review", show: "Reveal", later: "Later", ok: "Got it" }, es: { rev: "Repasar", show: "Mostrar", later: "Luego", ok: "Bien" }, it: { rev: "Ripassa", show: "Mostra", later: "Dopo", ok: "OK" }, de: { rev: "Üben", show: "Zeigen", later: "Später", ok: "Gelernt" }, nl: { rev: "Oefenen", show: "Toon", later: "Later", ok: "Geleerd" } };
   const CORE_CONCEPTS = new Set(['print', 'if', 'else', 'true', 'false', 'while', 'for', 'let']);
   let filteredKeywords = $derived(Object.entries(keywords).filter(([word, concept]) => {
     if (filterMode === 'core' && CORE_CONCEPTS.has(concept) === false) return false;
@@ -85,12 +86,12 @@
   {:else}
     <div class="notebook-wrap">
       <div class="nb-bar">
-        <button type="button" class="pane-action" onclick={onStartReview}>({nbDueCount})</button>
+        <button type="button" class="pane-action" onclick={onStartReview}>{REV_LBL[locale].rev} ({nbDueCount})</button>
         <button type="button" class="pane-action" onclick={exportNotebookJson} use:tip={t(locale, 'exportNb')}><Download size={14} /><span>{t(locale, 'exportNb')}</span></button>
         {#if onImportEntries}<button type="button" class="pane-action" onclick={() => fileEl?.click()} use:tip={t(locale, 'importNb')}><Upload size={14} /><span>{t(locale, 'importNb')}</span></button><input bind:this={fileEl} type="file" accept=".json" hidden onchange={handleFileChange} />{/if}
       </div>
       {#if reviewingEntry}
-        <div class="review-card"><strong dir="ltr">{reviewingEntry.type === 'word' ? reviewingEntry.word : reviewingEntry.title}</strong>{#if showReviewMeaning}<p>{reviewingEntry.type === 'word' ? reviewingEntry.meaning : reviewingEntry.body}</p><div class="review-actions"><button type="button" class="pane-action" onclick={() => { onAnswerReview(false); }}>Later</button><button type="button" class="run-btn" onclick={() => { onAnswerReview(true); }}>OK</button></div>{:else}<button type="button" class="pane-action" onclick={onRevealReview}>Reveal</button>{/if}</div>
+        <div class="review-card"><strong dir="ltr">{reviewingEntry.type === 'word' ? reviewingEntry.word : reviewingEntry.title}</strong>{#if showReviewMeaning}<p>{reviewingEntry.type === 'word' ? reviewingEntry.meaning : reviewingEntry.body}</p><div class="review-actions"><button type="button" class="pane-action" onclick={() => { onAnswerReview(false); }}>{REV_LBL[locale].later}</button><button type="button" class="run-btn" onclick={() => { onAnswerReview(true); }}>{REV_LBL[locale].ok}</button></div>{:else}<button type="button" class="pane-action" onclick={onRevealReview}>{REV_LBL[locale].show}</button>{/if}</div>
       {/if}
       <div class="nb-items">
         {#each nbEntries as entry (entry.id)}<div class="nb-item"><div class="nb-text"><strong>{entry.type === 'word' ? entry.word : entry.title}</strong><span>{entry.type === 'word' ? entry.meaning : entry.dialect}</span></div><button type="button" class="pin-btn" aria-label="Delete" onclick={() => { onRemoveEntry(entry.id); }}><Trash2 size={14} /></button></div>{/each}

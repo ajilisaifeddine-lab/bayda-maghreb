@@ -80,7 +80,7 @@ export function mapVariantToSessionMeta(variantId: string): { dialect: SessionDi
   const prefix = parts[0] || 'ma';
   const rawScript = parts[1] || 'latn';
   const dialect: SessionDialect = DIALECT_MAP[prefix] || 'maghribia';
-  const script: SessionScript = rawScript === 'arab' ? 'arab' : rawScript === 'tfng' ? 'tifinagh' : 'latn';
+  const script: SessionScript = rawScript === 'arab' ? 'arab' : (rawScript === 'tfng' || rawScript === 'tifinagh') ? 'tifinagh' : 'latn';
   return { dialect, script };
 }
 
@@ -173,7 +173,7 @@ export function decodeSessionUrlParam(token: string): Session | null {
   try {
     const clean = String(token || '').trim();
     if (clean.length === 0) return null;
-    let b64 = clean.split('-').join('+').split('-').join('_').split('_').join('/');
+    let b64 = clean.split('-').join('+').split('_').join('/');
     while (!(b64.length % 4 === 0)) {
       b64 += '=';
     }

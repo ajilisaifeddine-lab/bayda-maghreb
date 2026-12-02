@@ -111,3 +111,12 @@ describe('Classroom Session Model', () => {
     expect(mapVariantToSessionMeta('shi_latn').dialect).toBe('tachelhit');
   });
 });
+
+describe('security & tifinagh meta', () => {
+  it('session Tifinagh meta & HTML XSS escaping stay safe', () => {
+    expect(mapVariantToSessionMeta('kab-tifinagh').script).toBe('tifinagh');
+    const safe = highlightDialectHtml('<script>alert("x")</script>', { goul: 'print' });
+    expect(safe.includes('<script>')).toBe(false);
+    expect(safe.includes('&lt;script&gt;')).toBe(true);
+  });
+});

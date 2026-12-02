@@ -23,7 +23,7 @@
   import KidStudioPanel from './KidStudioPanel.svelte';
   import { TIFINAGH_CHARS, ALL_DIALECT_VARIANTS, TARGET_LANGUAGES, LEARNING_MODES, findDialectBundle, getBundleLabel, type TargetLangId, type LearningModeId } from '../lib/dialectsMeta';
   import { t, tc, getLangMeta, type UiLocale } from '../lib/i18n';
-  import { prefs, savePrefs, recordCodeRun, speakText, playFeedbackTone } from '../lib/preferences.svelte';
+  import { prefs, recordCodeRun, speakText, playFeedbackTone } from '../lib/preferences.svelte';
   import { explainCompilerError, highlightDialectHtml } from '../lib/dialectScaffolding';
   import { classroom, setAppRole, syncSessionContext, type Session } from '../lib/classroomSession.svelte';
   import { tip } from '../lib/tooltip';
@@ -290,7 +290,7 @@
       <section class="pane" class:mob-hide={(mobileTab === 'editor') === false}>
         <div class="pane-head"><h2>{t(locale, 'editorTitle')} — {getBundleLabel(activeBundle, locale)}</h2><div class="head-actions">{#if isEditorReadOnly === false}<button type="button" class="pane-action" onclick={() => (code = '')} use:tip={t(locale, 'clearOut')}><Trash2 size={14} /></button><button type="button" class="pane-action" onclick={resetEditor}><RotateCcw size={14} /><span>{t(locale, 'reset')}</span></button>{/if}</div></div>
         {#if classroom.role === 'student' && classroom.session.lockedEditor}<div class="detect-banner" role="status"><Lock size={14} /><span>{tc(locale, 'editorLockedBanner')}</span></div>{/if}
-        {#if scriptSuggestion && isEditorReadOnly === false}<div class="detect-banner" role="status"><span>{getBundleLabel(scriptSuggestion, locale)}</span><button type="button" class="pane-action" onclick={() => selectDialect(scriptSuggestion.id)}>Switch</button></div>{/if}
+        {#if scriptSuggestion && isEditorReadOnly === false}<div class="detect-banner" role="status"><span>{getBundleLabel(scriptSuggestion, locale)}</span><button type="button" class="pane-action" onclick={() => selectDialect(scriptSuggestion.id)}>{locale === 'ar' ? 'تبديل الحرف' : locale === 'fr' ? 'Changer' : 'Switch'}</button></div>{/if}
         {#if (classroom.role === 'projector') === false}
           <div class="template-bar"><span class="tpl-label"><Sparkles size={13} /></span>{#each STARTER_TEMPLATES as tpl (tpl.id)}<button type="button" class="tpl-btn" class:needs-pack={hasTemplateConcepts(tpl.requires) === false} onclick={() => { applyStarterTemplate(tpl.id); }}>{tpl.label}</button>{/each}</div>
           <div class="symbol-bar" dir="ltr">{#each SYMBOLS as sym (sym)}<button type="button" class="sym-btn" onclick={() => { insertAtCursor(sym); }}>{sym}</button>{/each}</div>

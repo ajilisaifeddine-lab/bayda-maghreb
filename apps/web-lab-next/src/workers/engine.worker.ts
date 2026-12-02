@@ -3,7 +3,6 @@ import {
   getDialect,
   hasPack,
   installPack,
-  removePack,
   runCode,
   executeCode,
   sampleFor,
