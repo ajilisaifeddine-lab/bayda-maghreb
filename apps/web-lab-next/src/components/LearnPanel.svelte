@@ -160,7 +160,7 @@
         </div>
       {:else}
         <textarea
-          class="lesson-editor code-font"
+          data-testid="lesson-editor" class="lesson-editor code-font"
           class:rtl-editor={isArabScript}
           dir={isArabScript ? 'rtl' : 'ltr'}
           rows="7"
@@ -172,7 +172,7 @@
       {/if}
 
       <div class="learn-actions">
-        <button type="button" class="run-btn" onclick={onVerifyLesson}>
+        <button type="button" data-testid="learn-verify-btn" class="run-btn" onclick={onVerifyLesson}>
           <CheckCircle2 size={16} aria-hidden="true" />
           <span>تحقق من الحل</span>
         </button>
@@ -204,7 +204,7 @@
 
       {#if lessonVerdict}
         <div
-          class="verdict-box"
+          data-testid="learn-verdict" class="verdict-box"
           class:ok={lessonVerdict.status === 'ok'}
           class:fail={lessonVerdict.status !== 'ok'}
           role="status"

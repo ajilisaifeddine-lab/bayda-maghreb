@@ -276,7 +276,7 @@ export const CLASSROOM_MESSAGES = {
     exitProjector: 'إنهاء عرض السبورة', offlineSession: 'جلسة محلية أوفلاين',
     downloadAllPacks: 'تنزيل كل الحزم (13)', showTranslated: 'عرض الكود المترجَم', hideTranslated: 'إخفاء الكود المترجَم',
     statusMode: 'الوضع', statusStep: 'الخطوة', editorLockedBanner: 'المحرر مقفل مؤقتاً من طرف المدرّس أثناء الشرح',
-    copyQrLink: 'نسخ رابط الحصة'
+    copyQrLink: 'نسخ رابط الحصة', qrBtn: 'رمز QR', qrModalTitle: 'مسح رمز الحصة أوفلاين', downloadQrSvg: 'تنزيل SVG'
   },
   fr: {
     roleStudent: 'Élève', roleTeacher: 'Enseignant', roleProjector: 'Projecteur',
@@ -286,7 +286,7 @@ export const CLASSROOM_MESSAGES = {
     exitProjector: 'Quitter projecteur', offlineSession: 'Session locale hors-ligne',
     downloadAllPacks: 'Télécharger les 13 packs', showTranslated: 'Voir code traduit', hideTranslated: 'Masquer code traduit',
     statusMode: 'Mode', statusStep: 'Étape', editorLockedBanner: 'Éditeur verrouillé temporairement par l’enseignant',
-    copyQrLink: 'Copier le lien de séance'
+    copyQrLink: 'Copier le lien de séance', qrBtn: 'Code QR', qrModalTitle: 'Scanner la séance hors-ligne', downloadQrSvg: 'Télécharger SVG'
   },
   en: {
     roleStudent: 'Learner', roleTeacher: 'Teacher', roleProjector: 'Projector',
@@ -296,7 +296,7 @@ export const CLASSROOM_MESSAGES = {
     exitProjector: 'Exit projector', offlineSession: 'Offline local session',
     downloadAllPacks: 'Download all 13 packs', showTranslated: 'Show translated code', hideTranslated: 'Hide translated code',
     statusMode: 'Mode', statusStep: 'Step', editorLockedBanner: 'Editor temporarily locked by the teacher',
-    copyQrLink: 'Copy class link'
+    copyQrLink: 'Copy class link', qrBtn: 'QR Code', qrModalTitle: 'Scan Classroom Session Offline', downloadQrSvg: 'Download SVG'
   },
   es: {
     roleStudent: 'Alumno', roleTeacher: 'Docente', roleProjector: 'Proyector',
@@ -306,7 +306,7 @@ export const CLASSROOM_MESSAGES = {
     exitProjector: 'Salir de proyector', offlineSession: 'Sesión local sin conexión',
     downloadAllPacks: 'Descargar 13 paquetes', showTranslated: 'Ver código traducido', hideTranslated: 'Ocultar código traducido',
     statusMode: 'Modo', statusStep: 'Paso', editorLockedBanner: 'Editor bloqueado temporalmente por el docente',
-    copyQrLink: 'Copiar enlace de clase'
+    copyQrLink: 'Copiar enlace de clase', qrBtn: 'Código QR', qrModalTitle: 'Escanear sesión sin conexión', downloadQrSvg: 'Descargar SVG'
   },
   it: {
     roleStudent: 'Studente', roleTeacher: 'Docente', roleProjector: 'Proiettore',
@@ -316,7 +316,7 @@ export const CLASSROOM_MESSAGES = {
     exitProjector: 'Esci da proiettore', offlineSession: 'Sessione locale offline',
     downloadAllPacks: 'Scarica tutti i 13 pacchetti', showTranslated: 'Mostra codice tradotto', hideTranslated: 'Nascondi codice tradotto',
     statusMode: 'Modalità', statusStep: 'Passo', editorLockedBanner: 'Editor bloccato temporaneamente dal docente',
-    copyQrLink: 'Copia link lezione'
+    copyQrLink: 'Copia link lezione', qrBtn: 'Codice QR', qrModalTitle: 'Scansiona sessione offline', downloadQrSvg: 'Scarica SVG'
   },
   de: {
     roleStudent: 'Lernend', roleTeacher: 'Lehrkraft', roleProjector: 'Beamer',
@@ -326,7 +326,7 @@ export const CLASSROOM_MESSAGES = {
     exitProjector: 'Beamer beenden', offlineSession: 'Lokale Offline-Sitzung',
     downloadAllPacks: 'Alle 13 Pakete laden', showTranslated: 'Übersetzten Code zeigen', hideTranslated: 'Übersetzten Code verbergen',
     statusMode: 'Modus', statusStep: 'Schritt', editorLockedBanner: 'Editor vorübergehend durch Lehrkraft gesperrt',
-    copyQrLink: 'Klassenlink kopieren'
+    copyQrLink: 'Klassenlink kopieren', qrBtn: 'QR-Code', qrModalTitle: 'Sitzung offline scannen', downloadQrSvg: 'SVG laden'
   },
   nl: {
     roleStudent: 'Leerling', roleTeacher: 'Docent', roleProjector: 'Beamer',
@@ -336,7 +336,7 @@ export const CLASSROOM_MESSAGES = {
     exitProjector: 'Beamer sluiten', offlineSession: 'Lokale offline sessie',
     downloadAllPacks: 'Alle 13 pakketten', showTranslated: 'Vertaalde code tonen', hideTranslated: 'Vertaalde code verbergen',
     statusMode: 'Modus', statusStep: 'Stap', editorLockedBanner: 'Editor tijdelijk vergrendeld door docent',
-    copyQrLink: 'Klaslink kopiëren'
+    copyQrLink: 'Klaslink kopiëren', qrBtn: 'QR-code', qrModalTitle: 'Klas-sessie offline scannen', downloadQrSvg: 'SVG downloaden'
   }
 } as const;
 export type ClassroomMsgKey = keyof typeof CLASSROOM_MESSAGES.ar;

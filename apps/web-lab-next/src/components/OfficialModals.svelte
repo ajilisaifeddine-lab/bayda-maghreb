@@ -60,7 +60,7 @@
         </div>
       {:else}
         <div class="modal-body">
-          <p class="meta">Bayda Lab · الإصدار 2.1.3 · رخصة AGPL-3.0-or-later</p>
+          <p class="meta">Bayda Lab · الإصدار 2.2.0 · رخصة AGPL-3.0-or-later</p>
           <p class="intro">
             مبادرة مفتوحة المصدر لتقريب علوم الحاسوب للمتعلمين في شمال أفريقيا بلغاتهم الأم، مطوّرة بواسطة <strong>Ajili Saifeddine</strong>.
           </p>

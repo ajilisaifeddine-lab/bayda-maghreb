@@ -77,6 +77,13 @@ test('Classroom lifecycle: Teacher contrast, lock student, JSON export/import, P
   expect(exported.baydaSession).toBe(1);
 
   exported.lessonTitle = 'Lesson_E2E_77';
+  await page.getByTestId("teacher-qr-btn").click();
+  await expect(page.getByTestId("classroom-qr-dialog")).toBeVisible();
+  await expect(page.getByTestId("classroom-qr-svg")).toHaveAttribute("viewBox", /^0 0 \d+ \d+$/);
+  const qrPathD = await page.getByTestId("classroom-qr-svg").evaluate((el) => el.querySelector("path")?.getAttribute("d") ?? "");
+  expect(qrPathD).toMatch(/^M\d+,\d+h1v1h-1z/);
+  await page.getByTestId("classroom-qr-close").click();
+  await expect(page.getByTestId("classroom-qr-dialog")).toBeHidden();
   await page.getByTestId('teacher-import-input').setInputFiles({
     name: 'test.bayda-session.json',
     mimeType: 'application/json',
@@ -149,5 +156,30 @@ test('Tablet 768px: Kid Studio, Math Gate protection, and 7-lang dir switching',
   await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
   await page.locator('select.lang-select').selectOption('ar');
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  expect(errors).toEqual([]);
+});
+
+test("Starter templates, Pro dual compare preview, and Learn built-in challenge", async ({ page }) => {
+  const errors = trackErrors(page);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("./");
+
+  await page.getByRole("button", { name: "Greet & If" }).click();
+  await expect(page.getByTestId("console-lines")).toContainText("Salam");
+  await expect(page.getByTestId("console-lines")).toContainText("Bayda Lab");
+
+  await page.getByTestId("mode-select").selectOption("pro");
+  await page.getByTestId("compare-lang-select").selectOption("py");
+  await expect(page.getByTestId("compare-col")).toContainText("print(\"Salam\")");
+
+  await page.getByTestId("nav-learn").click();
+  await expect(page.getByTestId("lesson-editor")).toBeVisible();
+  await page.getByTestId("lesson-editor").fill("goul(\"marhba\")");
+  await page.getByTestId("learn-verify-btn").click();
+  await expect(page.getByTestId("learn-verdict")).toHaveClass(/fail/);
+
+  await page.getByTestId("lesson-editor").fill("goul(\"salam\")");
+  await page.getByTestId("learn-verify-btn").click();
+  await expect(page.getByTestId("learn-verdict")).toHaveClass(/ok/);
   expect(errors).toEqual([]);
 });

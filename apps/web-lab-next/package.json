@@ -1,13 +1,13 @@
 {
   "name": "web-lab-next",
-  "version": "1.0.0",
+  "version": "2.2.0",
   "description": "",
   "main": "index.js",
   "scripts": {
     "dev": "vite --configLoader native",
     "build": "RAYON_NUM_THREADS=1 vite build --configLoader native",
     "preview": "vite preview --configLoader native",
-    "lint": "eslint src",
+    "lint": "eslint src e2e playwright.config.mjs",
     "test:e2e": "playwright test"
   },
   "keywords": [],

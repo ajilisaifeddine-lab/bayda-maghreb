@@ -47,7 +47,7 @@
     {#if (classroom.role === 'projector') === false}
       <nav class="main-nav" aria-label={t(locale, 'navLab')}>
         <button type="button" class="nav-item" class:active={activeView === 'lab'} onclick={() => { onSelectView('lab'); }}><Code2 size={16} aria-hidden="true" /><span>{t(locale, 'navLab')}</span></button>
-        <button type="button" class="nav-item" class:active={activeView === 'learn'} onclick={() => { onSelectView('learn'); }}><BookOpen size={16} aria-hidden="true" /><span>{t(locale, 'navLearn')}</span></button>
+        <button type="button" class="nav-item" data-testid="nav-learn" class:active={activeView === 'learn'} onclick={() => { onSelectView('learn'); }}><BookOpen size={16} aria-hidden="true" /><span>{t(locale, 'navLearn')}</span></button>
         <button type="button" class="nav-item" onclick={onOpenDocs}><span>{t(locale, 'navDocs')}</span></button>
         <button type="button" class="nav-item" class:active={activeView === 'sponsor'} onclick={() => { onSelectView('sponsor'); }}><HeartHandshake size={16} aria-hidden="true" /><span>{t(locale, 'navSponsor')}</span></button>
       </nav>

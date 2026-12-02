@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.2.0 - 2026-12-02
+
+### Added
+- **مولّد QR SVG محلي أوفلاين (`qrSvg.ts`)**: تشفير كامل وفق معيار ISO/IEC 18004 (الإصدارات 1–20 بوضع UTF-8 وتصحيح أخطاء Reed-Solomon) ودمجه في لوحة المدرّس (`TeacherPanel.svelte`) مع التصدير كملف `.svg`.
+- **الاختبارات**: إضافة اختبارات الوحدة لـ QR (`tests/lab-qr.test.ts` — 374 اختباراً في Vitest) وتوسيع محاكاة Playwright للقوالب الجاهزة والمقارنة الثنائية وتحديات مسار التعلم ونافذة QR.
+
+### Changed
+- **فصل ألواح المختبر**: تفكيك `LabWorkspace.svelte` إلى `CodeEditorPane.svelte` و`OutputConsolePane.svelte` مع الإبقاء على `LabWorkspace.svelte` منسّقاً نظيفاً.
+- **جودة الكود**: تشديد فحص ESLint ليشمل `src` و`e2e` و`playwright.config.mjs`.
+
+
 ## Unreleased
 
 ### Added

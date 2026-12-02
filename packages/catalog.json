@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "release": "v2.1.3",
+  "release": "v2.2.0",
   "dialects": {
     "dz-arab": {
       "version": "1.0.0",
