@@ -100,5 +100,5 @@
   .rail-status { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-top: 6px; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--text-muted); }
   .mono-id { font-family: var(--font-code); font-size: 0.75rem; }
   .tribute-note { color: var(--primary); font-weight: 500; }
-@media (max-width: 767px) { .mgr-pop { position: fixed; left: 50%; right: auto; inset-inline-end: auto; transform: translateX(-50%); top: 72px; width: min(360px, calc(100vw - 24px)); max-height: 75vh; overflow-y: auto; } }
+@media (max-width: 767px) { .mgr-pop { position: fixed; inset-inline-start: 12px; inset-inline-end: 12px; margin-inline: auto; transform: none; top: 72px; width: min(360px, calc(100vw - 24px)); max-height: 75vh; overflow-y: auto; } }
 </style>
